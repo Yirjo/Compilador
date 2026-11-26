@@ -372,9 +372,10 @@ def analizar_con_afd(codigo_fuente: str) -> Tuple[List[Dict], Dict[str, List[Dic
             continue
 
         # --- Identificadores y palabras reservadas ---
-        if char.isalpha() or char == '_':
+        if char in LETRAS or char == '_':
             inicio = pos
-            while pos < largo and (codigo_fuente[pos].isalnum() or codigo_fuente[pos] == '_'):
+            while pos < largo and (
+                    codigo_fuente[pos] in LETRAS + DIGITOS or codigo_fuente[pos] == '_'):
                 pos += 1
             lexema = codigo_fuente[inicio:pos]
 
@@ -392,17 +393,17 @@ def analizar_con_afd(codigo_fuente: str) -> Tuple[List[Dict], Dict[str, List[Dic
             continue
 
         # --- Números: real, entero o secuencia binaria ---
-        if char.isdigit():
+        if char in DIGITOS:
             inicio = pos
-            while pos < largo and codigo_fuente[pos].isdigit():
+            while pos < largo and codigo_fuente[pos] in DIGITOS:
                 pos += 1
             parte_entera = codigo_fuente[inicio:pos]
 
             # ¿Es un real? (dígitos '.' dígitos)
             if pos < largo and codigo_fuente[pos] == '.' and \
-                    pos + 1 < largo and codigo_fuente[pos + 1].isdigit():
+                    pos + 1 < largo and codigo_fuente[pos + 1] in DIGITOS:
                 pos += 1  # consume '.'
-                while pos < largo and codigo_fuente[pos].isdigit():
+                while pos < largo and codigo_fuente[pos] in DIGITOS:
                     pos += 1
                 lexema = codigo_fuente[inicio:pos]
                 aceptado, traza = AFD_REAL.procesar(lexema)

@@ -262,7 +262,16 @@ class AnalizadorSemantico:
     def _analizar_if(self, nodo: Dict):
         condicion = nodo.get("Condicion")
         if condicion is not None:
-            self.inferir_tipo(condicion)
+            tipo_condicion = self.inferir_tipo(condicion)
+            if tipo_condicion == CADENA:
+                self._registrar_error(
+                    "SEM-04", nodo.get("linea", 0),
+                    self._texto_expresion(condicion),
+                    tipo_esperado="entero o real",
+                    tipo_recibido=tipo_condicion,
+                    descripcion=("La condición del 'if' espera una expresión numérica "
+                                 "(entero o real), no una expresión de tipo 'cadena'.")
+                )
 
     # ------------------------------------------------------------------
     # INFERENCIA DE TIPOS  (SEM-01, SEM-04)

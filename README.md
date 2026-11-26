@@ -69,10 +69,12 @@ IfStmt          → "if" Expresion
 Asignacion      → ID "=" Expresion ";"?
 Expresion       → Termino { ("+" | "-") Termino }
 Termino         → Factor { ("*" | "/") Factor }
-Factor          → ENTERO | REAL | CADENA | ID | "(" Expresion ")"
+Factor          → "-" Factor | ENTERO | REAL | CADENA | ID | "(" Expresion ")"
 ```
 
 La jerarquía `Expresion → Termino → Factor` garantiza que la multiplicación y división tengan mayor precedencia que la suma y resta, y que los paréntesis alteren la evaluación correctamente.
+
+Los comentarios de línea iniciados con `//` o `#` son ignorados por el lexer.
 
 ---
 
